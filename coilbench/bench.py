@@ -16,6 +16,8 @@ from time import perf_counter
 
 from .rules import ROOT, Board, check
 
+BOARD_COUNT = 290
+
 
 def run(exe, board, budget):
     data = (board.encode() + "\n").encode()
@@ -104,8 +106,8 @@ def main():
         p.error("no numbered boards found")
     if args.corpus.resolve() == (ROOT / "levels").resolve() and [
         path.name for path in items
-    ] != [str(i) for i in range(1, 283)]:
-        p.error("expected the complete collection of 282 numbered boards")
+    ] != [str(i) for i in range(1, BOARD_COUNT + 1)]:
+        p.error(f"expected the complete collection of {BOARD_COUNT} numbered boards")
     if args.ids:
         wanted = set(args.ids)
         items = [path for path in items if path.name in wanted]
