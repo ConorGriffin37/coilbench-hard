@@ -104,8 +104,8 @@ def main():
         p.error("no numbered boards found")
     if args.corpus.resolve() == (ROOT / "levels").resolve() and [
         path.name for path in items
-    ] != [str(i) for i in range(1, 259)]:
-        p.error("expected the complete collection of 258 numbered boards")
+    ] != [str(i) for i in range(1, 283)]:
+        p.error("expected the complete collection of 282 numbered boards")
     if args.ids:
         wanted = set(args.ids)
         items = [path for path in items if path.name in wanted]
