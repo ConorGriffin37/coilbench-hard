@@ -16,7 +16,8 @@ from time import perf_counter
 
 from .rules import ROOT, Board, check
 
-BOARD_COUNT = 290
+BOARD_COUNT = 298
+PREVIOUS_COUNT = 290
 
 
 def run(exe, board, budget):
@@ -64,12 +65,15 @@ def run(exe, board, budget):
     return result
 
 
-def report(rows):
+def report(rows, *, complete_release=False):
     def coverage(label, subset):
         solved = sum(row["status"] == "solved" for row in subset)
         print(f"{label}   {solved}/{len(subset)} solved ({solved / len(subset):.2%})")
 
     coverage("Overall", rows)
+    if complete_release:
+        coverage("Previous release", rows[:PREVIOUS_COUNT])
+        coverage("Additions", rows[PREVIOUS_COUNT:])
     groups = defaultdict(list)
     for row in rows:
         groups[row["size"]].append(row)
@@ -147,7 +151,13 @@ def main():
             print(json.dumps(row), file=f, flush=True)
             if i % 100 == 0:
                 print(f"{i}/{len(items)} runs", flush=True)
-    report(rows)
+    report(
+        rows,
+        complete_release=(
+            args.corpus.resolve() == (ROOT / "levels").resolve()
+            and len(rows) == BOARD_COUNT
+        ),
+    )
     if any(row["status"] in ("invalid", "error") for row in rows):
         raise SystemExit(1)
 

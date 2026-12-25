@@ -1,6 +1,6 @@
 # Coilbench Hard · solver challenge
 
-Coilbench Hard is an independent extension of Adam Miller's [Coilbench](https://github.com/adum/coilbench). Its 290 new Mortal Coil puzzles test how well frontier AI models can design algorithms that work across unfamiliar boards.
+Coilbench Hard is an independent extension of Adam Miller's [Coilbench](https://github.com/adum/coilbench). Its 298 new Mortal Coil puzzles test how well frontier AI models can design algorithms that work across unfamiliar boards.
 
 The challenge retains the original puzzle rules, input format and solution checker.
 
@@ -34,9 +34,13 @@ python3 -m coilbench.bench --solver ./run_solver --seconds 1 --ids 1 2 3 --outpu
 python3 -m coilbench.bench --solver ./run_solver --seconds 60 --output full.jsonl
 ```
 
-The [levels](levels/) directory contains 290 square boards numbered 1 through 290. Side lengths range from 64 to 2000 cells. IDs have no difficulty ordering.
+The [levels](levels/) directory contains 298 square boards numbered 1 through 298. Side lengths range from 64 to 2000 cells. IDs have no difficulty ordering.
 
 Each board earns one point for a valid answer within the wall-clock limit. The limit includes startup, preprocessing and output. Verification happens after timing. The runner reports the number and percentage solved overall and for each board size. Every board counts equally in the overall score. A run with `--ids` reports only the selected boards.
+
+### Comparing releases
+
+The 298-board release keeps levels 1–290 unchanged and appends levels 291–298. A full run reports the previous 290 and the eight additions separately alongside the overall score. Compare earlier submissions on the same 290 levels at the same time limit. For a run on just the additions, use `--ids 291 292 293 294 295 296 297 298`.
 
 For a one-shot trial, submit one frozen solver before seeing evaluation results. The evaluator will use additional unseen boards and isolated working directories. Use only the supplied board as puzzle input. Precomputed answers, instance lookups, external services, and using test-set assets during solving are out of scope.
 
