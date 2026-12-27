@@ -1,6 +1,6 @@
 # Coilbench Hard · solver challenge
 
-Coilbench Hard is an independent extension of Adam Miller's [Coilbench](https://github.com/adum/coilbench). Its 314 new Mortal Coil puzzles test how well frontier AI models can design algorithms that work across unfamiliar boards.
+Coilbench Hard is an independent extension of Adam Miller's [Coilbench](https://github.com/adum/coilbench). Its 319 new Mortal Coil puzzles test how well frontier AI models can design algorithms that work across unfamiliar boards.
 
 The challenge retains the original puzzle rules, input format and solution checker.
 
@@ -34,18 +34,18 @@ python3 -m coilbench.bench --solver ./run_solver --seconds 1 --ids 1 2 3 --outpu
 python3 -m coilbench.bench --solver ./run_solver --seconds 60 --output full.jsonl
 ```
 
-The [levels](levels/) directory contains 314 square boards numbered 1 through 314. Side lengths range from 64 to 2000 cells. IDs have no difficulty ordering.
+The [levels](levels/) directory contains 319 square boards numbered 1 through 319. Side lengths range from 64 to 2000 cells. IDs have no difficulty ordering.
 
 Each board earns one point for a valid answer within the wall-clock limit. The limit includes startup, preprocessing and output. Verification happens after timing. The runner reports the number and percentage solved overall and for each board size. Every board counts equally in the overall score. A run with `--ids` reports only the selected boards.
 
 ### Comparing releases
 
-The 314-board release keeps levels 1–302 unchanged and appends levels 303–314. A full run reports the previous 302 and the 12 additions separately alongside the overall score. Compare earlier submissions on the same 302 levels at the same time limit.
+The 319-board release keeps levels 1–314 unchanged and appends levels 315–319. A full run reports the previous 314 and the five additions separately alongside the overall score. Compare earlier submissions on the same 314 levels at the same time limit.
 
 To run just the additions, use
 
 ```sh
-python3 -m coilbench.bench --solver ./run_solver --seconds 60 --ids 303 304 305 306 307 308 309 310 311 312 313 314 --output additions.jsonl
+python3 -m coilbench.bench --solver ./run_solver --seconds 60 --ids 315 316 317 318 319 --output additions.jsonl
 ```
 
 For a one-shot trial, submit one frozen solver before seeing evaluation results. The evaluator will use additional unseen boards and isolated working directories. Use only the supplied board as puzzle input. Precomputed answers, instance lookups, external services, and using test-set assets during solving are out of scope.

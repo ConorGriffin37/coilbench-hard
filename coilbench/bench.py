@@ -16,8 +16,8 @@ from time import perf_counter
 
 from .rules import ROOT, Board, check
 
-BOARD_COUNT = 314
-PREVIOUS_COUNT = 302
+BOARD_COUNT = 319
+PREVIOUS_COUNT = 314
 
 
 def run(exe, board, budget):
