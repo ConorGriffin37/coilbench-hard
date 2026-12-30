@@ -16,8 +16,8 @@ from time import perf_counter
 
 from .rules import ROOT, Board, check
 
-BOARD_COUNT = 319
-PREVIOUS_COUNT = 314
+BOARD_COUNT = 322
+PREVIOUS_COUNT = 319
 
 
 def run(exe, board, budget):
@@ -76,9 +76,11 @@ def report(rows, *, complete_release=False):
         coverage("Additions", rows[PREVIOUS_COUNT:])
     groups = defaultdict(list)
     for row in rows:
-        groups[row["size"]].append(row)
-    for side, subset in sorted(groups.items()):
-        coverage(f"{side} x {side}", subset)
+        size = row["size"]
+        width, height = (size, size) if isinstance(size, int) else size
+        groups[width, height].append(row)
+    for (width, height), subset in sorted(groups.items()):
+        coverage(f"{width} x {height}", subset)
     print("Outcomes", dict(Counter(row["status"] for row in rows)))
 
 
@@ -117,12 +119,7 @@ def main():
         items = [path for path in items if path.name in wanted]
         if len(items) != len(wanted):
             p.error("unknown board id")
-    boards = []
-    for path in items:
-        board = Board.parse(path.read_text())
-        if board.w != board.h:
-            p.error(f"board {path.name} must be square")
-        boards.append((path.name, board))
+    boards = [(path.name, Board.parse(path.read_text())) for path in items]
     meta = {
         "seconds": args.seconds,
         "jobs": args.jobs,
@@ -137,7 +134,7 @@ def main():
         number, board = item
         return {
             "id": number,
-            "size": board.w,
+            "size": board.w if board.w == board.h else [board.w, board.h],
             "sha256": board.digest(),
             "solver": "submission",
             **run(exe, board, args.seconds),
